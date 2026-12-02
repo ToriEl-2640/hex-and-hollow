@@ -19,6 +19,9 @@ Kiro reports hooks become active at the next session start, so they have not bee
 ## Powers / MCP
 The Playwright power drove a headless browser to play the game end to end, capture screenshots and find real bugs: a CSS class collision that drew giant grey beams in every room scene, a stray "null" from a native `append(null)`, a `hidden` attribute overridden by CSS, a grid class that collided with an SVG animation, and glyphs that did not render. Pages were served through request routing because the browser could not reach the sandbox's local ports.
 
+## Visual revision
+The palette, art direction and depth approach were written into `.kiro/steering/visual-design.md`, `design.md` and a new milestone 5 in `tasks.md` before the art was redrawn. The browser tool was used to compare faded and restored rooms and to catch problems such as a washed-out heart and confetti lingering across screens.
+
 ## Not used
 No custom agents or MCP servers were created. The `fast-check` package was blocked by the sandbox registry, so property-style tests use a small seeded helper (`tests/helpers/prop.js`).
 

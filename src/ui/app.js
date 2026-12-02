@@ -3,6 +3,7 @@ import { confirmDialog } from './dialog.js';
 import { mansionRestoration } from '../core/progress.js';
 import { COSMETICS } from '../core/rooms.js';
 import { createParticles } from './particles.js';
+import { startTilt } from './tilt.js';
 
 import * as title from './screens/title.js';
 import * as map from './screens/map.js';
@@ -46,19 +47,22 @@ export function startApp({ store, audio, root, install }) {
     return { enabled: s.settings.particles, reduced: motionReduced(), color: cos.color, intensity: mansionRestoration(s) / 100 };
   };
   const particles = createParticles(document.getElementById('particles'), particleOpts);
+  const tilt = startTilt(motionReduced);
 
   function applySettings() {
     document.documentElement.dataset.motion = motionReduced() ? 'reduced' : 'full';
     const s = store.getState();
     const cos = COSMETICS.find((c) => c.id === s.cosmetics.active) || COSMETICS[0];
-    document.documentElement.style.setProperty('--mote', cos.color);
+    document.documentElement.style.setProperty('--mote', cos.color === 'multi' ? '#B9A7F5' : cos.color);
     document.documentElement.style.setProperty('--glow-level', String(mansionRestoration(s) / 100));
     audio.refresh();
     particles.refresh();
+    tilt.refresh();
   }
 
   function show(name, params) {
     if (current && current.destroy) current.destroy();
+    document.querySelectorAll('.confetti-layer').forEach((n) => n.remove());
     const container = h('main', { class: `screen screen-${name}`, id: 'screen' });
     clear(root).append(container);
     const mod = SCREENS[name];

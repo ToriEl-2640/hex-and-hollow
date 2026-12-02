@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17182B">
+  <meta name="theme-color" content="#B9A7F5">
   <meta name="description" content="Hex & Hollow. A cozy gothic puzzle adventure about restoring a dormant mansion.">
   <title>Hex &amp; Hollow</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317182B'/%3E%3Cpath d='M20 7a9 9 0 1 0 0 18 7 7 0 1 1 0-18z' fill='%23D6B66D'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B9A7F5'/%3E%3Cpath d='M20 7a9 9 0 1 0 0 18 7 7 0 1 1 0-18z' fill='%23FFD978'/%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
@@ -20,19 +20,21 @@
   <!-- Shared SVG gradients used by room art -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <radialGradient id="warmGlow" cx="50%" cy="45%" r="65%">
-        <stop offset="0" stop-color="#F1E7D3" stop-opacity=".55"/>
-        <stop offset=".5" stop-color="#D6B66D" stop-opacity=".22"/>
-        <stop offset="1" stop-color="#D6B66D" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="moonBeam" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#9ED9ED" stop-opacity=".5"/>
-        <stop offset="1" stop-color="#9ED9ED" stop-opacity="0"/>
-      </linearGradient>
-      <radialGradient id="violetGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#B9A1FF" stop-opacity=".9"/>
-        <stop offset="1" stop-color="#B9A1FF" stop-opacity="0"/>
-      </radialGradient>
+      <radialGradient id="warmGlow" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#FFF4DF" stop-opacity=".55"/><stop offset=".5" stop-color="#FFD978" stop-opacity=".2"/><stop offset="1" stop-color="#FFD978" stop-opacity="0"/></radialGradient>
+      <linearGradient id="moonBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4DF" stop-opacity=".75"/><stop offset="1" stop-color="#FFF4DF" stop-opacity="0"/></linearGradient>
+      <radialGradient id="violetGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4DF" stop-opacity=".95"/><stop offset=".35" stop-color="#B9A7F5" stop-opacity=".7"/><stop offset="1" stop-color="#B9A7F5" stop-opacity="0"/></radialGradient>
+      <linearGradient id="skyWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#91CFF5"/><stop offset="1" stop-color="#FFE9B8"/></linearGradient>
+      <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9D91"/><stop offset=".5" stop-color="#A96BC7"/><stop offset="1" stop-color="#65C9C0"/></linearGradient>
+      <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9D91"/><stop offset=".25" stop-color="#FFD978"/><stop offset=".5" stop-color="#A8DDBB"/><stop offset=".75" stop-color="#91CFF5"/><stop offset="1" stop-color="#B9A7F5"/></linearGradient>
+      <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".45" stop-color="#C9F1EE" stop-opacity=".7"/><stop offset="1" stop-color="#B9A7F5" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9F1FF"/><stop offset="1" stop-color="#65C9C0"/></linearGradient>
+      <linearGradient id="wallLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#292746" stop-opacity=".18"/></linearGradient>
+      <pattern id="pat-stripes" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="#fff" opacity=".16"/></pattern>
+      <pattern id="pat-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.8" fill="#fff" opacity=".35"/></pattern>
+      <pattern id="pat-stars" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 4l1.6 3.6 3.9.4-2.9 2.6.8 3.8-3.4-2-3.4 2 .8-3.8-2.9-2.6 3.9-.4z" fill="#fff" opacity=".4"/></pattern>
+      <pattern id="pat-diamond" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 0l8 8-8 8-8-8z" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/></pattern>
+      <pattern id="pat-checker" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="6" fill="#fff" opacity=".32"/><rect x="12" y="6" width="12" height="6" fill="#fff" opacity=".32"/></pattern>
+      <pattern id="pat-planks" width="30" height="12" patternUnits="userSpaceOnUse"><path d="M0 11.5h30M10 0v11.5M24 0v11.5" stroke="#292746" stroke-opacity=".14" stroke-width="1"/></pattern>
     </defs>
   </svg>
   <canvas id="particles" aria-hidden="true"></canvas>

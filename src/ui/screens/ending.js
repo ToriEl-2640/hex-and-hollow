@@ -1,5 +1,6 @@
 import { h, svg } from '../dom.js';
 import { titleMansion } from '../art.js';
+import { confetti } from '../confetti.js';
 import { ACHIEVEMENTS, totalStars } from '../../core/progress.js';
 import { ROOMS } from '../../core/rooms.js';
 
@@ -23,6 +24,7 @@ export function mount(container, ctx) {
         h('button', { class: 'btn btn-lg', type: 'button', text: 'Journal', onClick: () => ctx.go('journal') }),
         h('button', { class: 'btn btn-lg', type: 'button', text: 'Title screen', onClick: () => ctx.go('title') }))));
   ctx.audio.sfx('restore');
+  confetti(document.body, ctx.motionReduced(), 80);
   ctx.announce('Hollow House is fully restored. You are the Keeper of Hollow House.');
   return { destroy() {} };
 }

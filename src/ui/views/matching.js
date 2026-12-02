@@ -29,7 +29,7 @@ export function mount(container, rc) {
   const timerBox = h('span', { class: 'chip' }, 'Time ', timerEl);
 
   const tiles = board.tiles.map((id, i) => {
-    const btn = h('button', { class: 'tile', type: 'button', onClick: () => onFlip(i) },
+    const btn = h('button', { class: `tile sym-${id}`, type: 'button', onClick: () => onFlip(i) },
       h('span', { class: 'tile-inner' },
         h('span', { class: 'tile-face tile-back', 'aria-hidden': 'true' }, h('span', { class: 'gem' })),
         h('span', { class: 'tile-face tile-front' }, svg(symbolSvg(id), 'tile-glyph'), h('span', { class: 'tile-check', 'aria-hidden': 'true' }, svg(checkSvg(), 'ico')))));

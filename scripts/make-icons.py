@@ -14,9 +14,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MID = (0x17, 0x18, 0x2B)
 PLUM = (0x30, 0x24, 0x40)
 GOLD = (0xD6, 0xB6, 0x6D)
-CREAM = (0xF1, 0xE7, 0xD3)
+CREAM = (0xFF, 0xF4, 0xDF)
 VIOLET = (0xB9, 0xA1, 0xFF)
 SILHOUETTE = (0x0E, 0x0F, 0x1E)
+BUTTER = (0xFF, 0xD9, 0x78)
+TEAL = (0x65, 0xC9, 0xC0)
+CORAL = (0xFF, 0x9D, 0x91)
+BERRY = (0xA9, 0x6B, 0xC7)
+LAV_L = (0xE3, 0xD3, 0xFF)
+MINT_D = (0x5D, 0xB8, 0x7A)
 
 
 def lerp(a, b, t):
@@ -46,41 +52,38 @@ def in_circle(x, y, cx, cy, r):
 
 def shade(u, v, art_scale):
     """Colour at normalised point (u, v) in [0,1]. art_scale shrinks the art toward the centre."""
-    # background gradient plus a violet glow behind the moon
-    col = lerp(PLUM, MID, v)
+    # twilight sky: lavender to blush, with a butter glow behind the moon
+    col = lerp((0x8D, 0x79, 0xD9), (0xFF, 0xB5, 0xC2), min(1.0, v * 1.15))
     d = math.hypot(u - 0.68, v - 0.30)
-    col = mix(col, VIOLET, max(0.0, 0.42 - d * 1.1) * 0.9)
+    col = mix(col, BUTTER, max(0.0, 0.42 - d * 1.1) * 0.9)
     x = (u - 0.5) / art_scale + 0.5
     y = (v - 0.5) / art_scale + 0.5
     # crescent moon
-    if in_circle(x, y, 0.70, 0.30, 0.15) and not in_circle(x, y, 0.76, 0.26, 0.13):
-        col = lerp(CREAM, GOLD, y)
-    else:
-        glow = max(0.0, 0.07 - max(0.0, math.hypot(x - 0.70, y - 0.30) - 0.15)) * 3
-        if glow > 0:
-            col = mix(col, GOLD, min(0.22, glow))
-    # mansion silhouette
-    house = (
-        in_rect(x, y, 0.20, 0.60, 0.80, 0.90)
-        or in_tri(x, y, (0.16, 0.61), (0.50, 0.40), (0.84, 0.61))
-        or in_rect(x, y, 0.44, 0.30, 0.56, 0.50)
-        or in_tri(x, y, (0.42, 0.31), (0.50, 0.18), (0.58, 0.31))
-        or in_rect(x, y, 0.14, 0.68, 0.24, 0.90)
-        or in_rect(x, y, 0.76, 0.66, 0.86, 0.90)
-    )
-    if house:
-        col = SILHOUETTE
-        lit = (
-            in_rect(x, y, 0.29, 0.67, 0.38, 0.79)
-            or in_rect(x, y, 0.62, 0.67, 0.71, 0.79)
-            or in_rect(x, y, 0.47, 0.33, 0.53, 0.43)
-            or in_rect(x, y, 0.165, 0.72, 0.215, 0.80)
-        )
-        door = in_rect(x, y, 0.45, 0.74, 0.55, 0.90) or in_circle(x, y, 0.50, 0.74, 0.05)
-        if lit:
-            col = GOLD
-        elif door:
-            col = (0x08, 0x08, 0x14)
+    if in_circle(x, y, 0.70, 0.30, 0.15) and not in_circle(x, y, 0.77, 0.26, 0.13):
+        col = lerp(CREAM, BUTTER, y)
+    # rolling green hill
+    if y > 0.88 + 0.03 * math.sin(x * 9) or v > 0.95:
+        col = MINT_D if y > 0.93 else (0x7F, 0xCB, 0x8F)
+    # mansion, back to front
+    def paint(test, color):
+        nonlocal col
+        if test:
+            col = color
+    paint(in_rect(x, y, 0.14, 0.64, 0.28, 0.90), LAV_L)
+    paint(in_tri(x, y, (0.11, 0.65), (0.21, 0.52), (0.31, 0.65)), BERRY)
+    paint(in_rect(x, y, 0.72, 0.62, 0.86, 0.90), LAV_L)
+    paint(in_tri(x, y, (0.69, 0.63), (0.79, 0.50), (0.89, 0.63)), BERRY)
+    paint(in_rect(x, y, 0.24, 0.58, 0.76, 0.90), CREAM)
+    paint(in_rect(x, y, 0.44, 0.28, 0.56, 0.54), (0xFF, 0xE9, 0xC7))
+    paint(in_tri(x, y, (0.17, 0.60), (0.50, 0.36), (0.83, 0.60)), TEAL)
+    paint(in_tri(x, y, (0.41, 0.30), (0.50, 0.15), (0.59, 0.30)), CORAL)
+    paint(in_rect(x, y, 0.29, 0.67, 0.38, 0.79), BUTTER)
+    paint(in_rect(x, y, 0.62, 0.67, 0.71, 0.79), BUTTER)
+    paint(in_rect(x, y, 0.47, 0.32, 0.53, 0.43), BUTTER)
+    paint(in_rect(x, y, 0.165, 0.71, 0.225, 0.80), BUTTER)
+    paint(in_rect(x, y, 0.775, 0.69, 0.835, 0.78), BUTTER)
+    paint(in_rect(x, y, 0.45, 0.76, 0.55, 0.90) or in_circle(x, y, 0.50, 0.76, 0.05), CORAL)
+    paint(in_rect(x, y, 0.49, 0.78, 0.51, 0.90), (0xE8, 0x73, 0x6A))
     return col
 
 

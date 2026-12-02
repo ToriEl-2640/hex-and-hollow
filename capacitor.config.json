@@ -2,6 +2,6 @@
   "appId": "dev.hexandhollow.game",
   "appName": "Hex & Hollow",
   "webDir": "www",
-  "backgroundColor": "#17182B",
+  "backgroundColor": "#B9A7F5",
   "android": { "allowMixedContent": false }
 }

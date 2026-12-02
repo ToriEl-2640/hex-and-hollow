@@ -58,7 +58,7 @@ export function mount(container, ctx) {
         h('ul', { class: 'cos-list' }, COSMETICS.map((c) => {
           const owned = s.cosmetics.owned.includes(c.id); const active = s.cosmetics.active === c.id;
           return h('li', { class: 'cos-item' },
-            h('span', { class: 'swatch', style: { background: c.color }, 'aria-hidden': 'true' }),
+            h('span', { class: 'swatch', style: { background: c.color === 'multi' ? 'linear-gradient(135deg, #FF9D91, #FFD978, #A8DDBB, #91CFF5, #B9A7F5)' : c.color }, 'aria-hidden': 'true' }),
             h('span', { class: 'cos-name', text: c.name }),
             owned
               ? h('button', { class: 'btn btn-small', type: 'button', disabled: active, 'aria-pressed': String(active), text: active ? 'Active' : 'Use', onClick: () => { store.setCosmetic(c.id); ctx.applySettings(); render(); } })

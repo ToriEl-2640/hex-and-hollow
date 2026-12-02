@@ -45,3 +45,6 @@ Storage wrapped in try/catch with in-memory fallback. Save data passes through `
 
 ## Testing strategy
 Unit and property tests for every puzzle module, rewards, unlocks, achievements, and save/load. UI is verified in a real browser pass.
+
+## Visual revision
+Depth uses CSS 3D rather than a rendering engine: scenes are three SVG layers (`.lb`, `.lm`, `.lf`) shifted by `--px/--py` custom properties that `ui/tilt.js` updates from the pointer or device tilt; tiles use `preserve-3d` flips with stacked shadows; the map facade has a gentle perspective tilt. Faded vs restored is a single `.restored` class that animates an SVG `filter` plus the broken/fixed swap, so the transformation is always driven by saved state.

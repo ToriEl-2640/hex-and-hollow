@@ -2,6 +2,7 @@ import { h, svg, clear } from '../dom.js';
 import { openDialog } from '../dialog.js';
 import { roomScene, starSvg } from '../art.js';
 import { roomById, nextRoomId } from '../../core/rooms.js';
+import { confetti } from '../confetti.js';
 import { roomLockStatus, roomRestoration, ACHIEVEMENTS } from '../../core/progress.js';
 import { createHints, useHint, canUseHint, MAX_HINTS } from '../../core/hints.js';
 import { sleep } from '../dom.js';
@@ -96,6 +97,7 @@ export function mount(container, ctx, { roomId } = {}) {
     pctText.textContent = '100% restored';
     sceneWrap.classList.add('restoring');
     sceneWrap.classList.add('restored');
+    if (!ctx.motionReduced()) { sceneWrap.append(h('span', { class: 'burst', 'aria-hidden': 'true' })); confetti(document.body, false, 40); }
     audio.sfx('restore');
     ctx.announce(`${room.name} restored. ${award.stars} of 3 stars. ${award.fragments} fragments earned.`);
     await sleep(ctx.motionReduced() ? 400 : 1900);
@@ -119,6 +121,7 @@ export function mount(container, ctx, { roomId } = {}) {
       achievements.map((a) => h('p', { class: 'ach' }, h('span', { class: 'gem trophy', 'aria-hidden': 'true' }), h('strong', { text: a.name }), ` · ${a.desc}`)),
     ];
     if (award.unlockedRoom) audio.sfx('unlock'); else audio.sfx('success');
+    confetti(document.body, ctx.motionReduced(), 60);
     victory = openDialog({
       title: isFinal ? 'Hollow House Lives Again' : `${room.name} Restored`,
       className: 'victory',

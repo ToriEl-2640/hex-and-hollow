@@ -1,5 +1,5 @@
 import { h, svg } from '../dom.js';
-import { roomScene, mapRoof, padlockSvg, starSvg } from '../art.js';
+import { roomScene, mapRoof, padlockSvg, starSvg, roomIconSvg } from '../art.js';
 import { ROOMS, HEART_FRAGMENT_REQUIREMENT } from '../../core/rooms.js';
 import { ACHIEVEMENTS, roomLockStatus, roomRestoration, mansionRestoration, totalStars, roomsRestored } from '../../core/progress.js';
 import { openSettings } from './settings.js';
@@ -48,7 +48,7 @@ export function mount(container, ctx, params = {}) {
     h('div', { class: `scene-wrap ${restored ? 'restored' : ''}` }, svg(roomScene(room.id), 'scene-holder')),
     status === 'locked' ? h('div', { class: 'lock-veil', 'aria-hidden': 'true' }, svg(padlockSvg(), 'lock-ico')) : null,
     h('div', { class: 'room-info' },
-      h('span', { class: 'room-name', text: room.name }),
+      h('span', { class: 'room-title-row' }, svg(roomIconSvg(room.id), 'room-ico'), h('span', { class: 'room-name', text: room.name })),
       h('span', { class: 'room-status', text }),
       h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { class: 'bar-fill', style: { width: `${rest}%` } })),
       restored ? h('span', { class: 'room-stars', 'aria-hidden': 'true' }, [1, 2, 3].map((n) => svg(starSvg(n <= rs.stars), 'star-wrap'))) : h('span', { class: 'room-pct', 'aria-hidden': 'true', text: `${rest}%` })));
@@ -72,7 +72,7 @@ export function mount(container, ctx, params = {}) {
       stat('Rooms restored', `${roomsRestored(s)}/${ROOMS.length}`),
       stat('Achievements', `${Object.keys(s.achievements).length}/${ACHIEVEMENTS.length}`)),
     svg(mapRoof(pct / 100), 'roof-wrap'),
-    h('section', { class: 'mansion-grid', 'aria-label': 'Rooms of Hollow House' }, cards),
+    h('div', { class: 'facade-stage' }, h('section', { class: 'mansion-grid', 'aria-label': 'Rooms of Hollow House' }, cards)),
     heartHint || '',
     allDone ? h('div', { class: 'row center' }, h('button', { class: 'btn btn-primary', type: 'button', text: 'Revisit the restoration', onClick: () => ctx.go('ending') })) : '',
     h('nav', { class: 'map-nav', 'aria-label': 'Game menu' },

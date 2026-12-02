@@ -82,7 +82,7 @@ export const LORE = [
 ];
 
 export const COSMETICS = [
-  { id: 'theme_moon', name: 'Moonlight Motes', cost: 0, color: '#9ED9ED' },
-  { id: 'theme_gold', name: 'Candle Embers', cost: 4, color: '#D6B66D' },
-  { id: 'theme_violet', name: 'Violet Wisps', cost: 4, color: '#B9A1FF' },
+  { id: 'theme_moon', name: 'Rainbow Motes', cost: 0, color: 'multi' },
+  { id: 'theme_gold', name: 'Butter Embers', cost: 4, color: '#F2B134' },
+  { id: 'theme_violet', name: 'Lavender Wisps', cost: 4, color: '#8d79d9' },
 ];
