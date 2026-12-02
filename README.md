@@ -23,6 +23,11 @@ Any static file server works. Open `index.html` through a server (ES modules nee
 
 Rooms unlock in order. The Heart also needs 24 fragments earned. Stars (1-3) come from performance; hints (3 per attempt) lower stars after the first. Fragments = room base + stars, and replays only pay for improvement.
 
+## Android APK
+Download `hex-and-hollow.apk` from the [android-latest release](https://github.com/ToriEl-2640/hex-and-hollow/releases/tag/android-latest) and open it on your phone. Android will ask you to allow installs from your browser (sideloading). It is a debug-signed build, not a Play Store release.
+
+The APK is built on GitHub, not on a dev machine: **Actions > Build Android APK > Run workflow** (`.github/workflows/android.yml`). It runs the tests, copies the game into a Capacitor WebView shell, builds with Gradle, and uploads the APK to that release. The game itself stays dependency-free; Capacitor is installed only inside the workflow.
+
 ## Development
 ```
 npm test         # 70+ logic tests (node:test), property-style tests with a seeded helper
