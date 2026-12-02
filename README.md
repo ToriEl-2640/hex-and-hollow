@@ -4,6 +4,10 @@ A cozy, whimsical-gothic puzzle adventure for the browser. You are the new caret
 
 > A forgotten house. Lost magic. Puzzles waiting to be awakened.
 
+![Hex & Hollow overview](docs/screenshots/00-overview.png)
+
+More pictures: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+
 ## Play
 ```
 npm start        # serves on http://localhost:8080 (no build step, no dependencies)
