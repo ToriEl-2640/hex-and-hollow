@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run logic tests on puzzle/core change",
+      "trigger": "PostFileSave",
+      "description": "Runs the node:test suite whenever puzzle logic, core logic or a test file is saved.",
+      "matcher": "(src/(core|puzzles)/.*\\.js|tests/.*\\.js)$",
+      "action": {
+        "type": "command",
+        "command": "cd /projects/sandbox && npm test --silent 2>&1 | grep -E \"^not ok|^# (tests|pass|fail)\" | head -20",
+        "timeout": 120
+      }
+    }
+  ]
+}

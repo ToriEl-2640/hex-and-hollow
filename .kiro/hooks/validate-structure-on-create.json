@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate structure when files are created",
+      "trigger": "PostFileCreate",
+      "description": "Checks required files, that each puzzle module has tests, and that core/puzzles stay free of DOM globals.",
+      "matcher": "\\.(m?js|md|html|css)$",
+      "action": {
+        "type": "command",
+        "command": "cd /projects/sandbox && node scripts/validate-structure.mjs 2>&1 | head -20",
+        "timeout": 60
+      }
+    }
+  ]
+}

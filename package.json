@@ -1,0 +1,13 @@
+{
+  "name": "hex-and-hollow",
+  "version": "1.0.0",
+  "description": "Hex & Hollow - a browser puzzle adventure",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "node scripts/validate-structure.mjs && node scripts/lint.mjs"
+  },
+  "devDependencies": {}
+}

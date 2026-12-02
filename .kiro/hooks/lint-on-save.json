@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint JavaScript on save",
+      "trigger": "PostFileSave",
+      "description": "Syntax check plus no console.log/debugger/TODO on any saved JS file.",
+      "matcher": "\\.(m?js)$",
+      "action": {
+        "type": "command",
+        "command": "cd /projects/sandbox && node scripts/lint.mjs 2>&1 | head -20",
+        "timeout": 60
+      }
+    }
+  ]
+}
