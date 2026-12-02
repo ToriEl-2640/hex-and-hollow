@@ -1,7 +1,11 @@
 name: Build Android APK
 
-# Builds a debug-signed APK (installable by sideloading) and publishes it to the
-# "android-latest" GitHub Release. Run it from Actions > Build Android APK > Run workflow.
+# Builds the Android app with a Capacitor WebView shell.
+#  - With signing secrets (see scripts/make-keystore.sh): publishes a SIGNED release APK and an AAB
+#    (for the Play Store) to the "android-latest" release.
+#  - Without secrets: publishes a debug-signed APK, and still exercises the signing steps with a
+#    throwaway key so the pipeline is verified (that throwaway-signed output is never published).
+# Run it from Actions > Build Android APK > Run workflow.
 on:
   workflow_dispatch:
   push:
@@ -11,8 +15,13 @@ permissions:
   contents: write
 
 jobs:
-  apk:
+  android:
     runs-on: ubuntu-latest
+    env:
+      KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,7 +43,8 @@ jobs:
         run: |
           rm -rf www
           mkdir www
-          cp -r index.html css src www/
+          cp -r index.html manifest.webmanifest sw.js css src icons www/
+          rm -rf www/icons/android
 
       - name: Install Capacitor (build-time only, not a game dependency)
         run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
@@ -44,31 +54,84 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Build debug APK
+      - name: App icon and version
+        run: |
+          RES=android/app/src/main/res
+          # Use the game's own launcher icons instead of the Capacitor default.
+          rm -rf "$RES"/mipmap-anydpi-v26
+          cp -r icons/android/mipmap-* "$RES"/
+          # Play Store needs an increasing versionCode.
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -nE "versionCode|versionName" android/app/build.gradle
+
+      - name: Build (debug APK, release APK, release AAB)
         working-directory: android
         run: |
           # Maven Central occasionally rate-limits CI runners (HTTP 429), so retry.
           for attempt in 1 2 3 4; do
-            ./gradlew assembleDebug --no-daemon && break
+            ./gradlew assembleDebug assembleRelease bundleRelease --no-daemon && break
             echo "Gradle attempt $attempt failed, retrying in 45s"
             sleep 45
           done
           test -f app/build/outputs/apk/debug/app-debug.apk
+          test -f app/build/outputs/apk/release/app-release-unsigned.apk
+          test -f app/build/outputs/bundle/release/app-release.aab
 
-      - name: Collect APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk hex-and-hollow.apk
+      - name: Sign release APK and AAB
+        id: sign
+        run: |
+          KS="$RUNNER_TEMP/release.jks"
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ]; then
+            echo "$KS_B64" | base64 -d > "$KS"
+            [ -n "$KEY_PASS" ] || KEY_PASS="$KS_PASS"
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No signing secrets found. Verifying the signing steps with a throwaway key; publishing the debug APK instead."
+            KS_PASS="throwaway-$RANDOM-$RANDOM"; KEY_PASS="$KS_PASS"; KEY_ALIAS=test
+            keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 \
+              -validity 30 -storepass "$KS_PASS" -keypass "$KEY_PASS" -dname "CN=throwaway"
+            echo "mode=test" >> "$GITHUB_OUTPUT"
+          fi
+          export KS_PASS KEY_PASS
+          OUT=android/app/build/outputs
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$BT/zipalign" -p -f 4 "$OUT/apk/release/app-release-unsigned.apk" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS \
+            --out signed-release.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --verbose --print-certs signed-release.apk | head -12
+          cp "$OUT/bundle/release/app-release.aab" signed-release.aab
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$KS" -storepass:env KS_PASS -keypass:env KEY_PASS signed-release.aab "$KEY_ALIAS" >/dev/null
+          jarsigner -verify signed-release.aab | head -3
+          rm -f "$KS"
+
+      - name: Collect outputs
+        run: |
+          mkdir dist
+          if [ "${{ steps.sign.outputs.mode }}" = "release" ]; then
+            cp signed-release.apk dist/hex-and-hollow.apk
+            cp signed-release.aab dist/hex-and-hollow.aab
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk dist/hex-and-hollow.apk
+          fi
+          ls -la dist
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hex-and-hollow-apk
-          path: hex-and-hollow.apk
+          name: hex-and-hollow-android
+          path: dist/
 
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view android-latest >/dev/null 2>&1; then
-            gh release create android-latest --title "Hex & Hollow for Android (APK)" \
-              --notes "Debug-signed APK. On your phone, open this page, download hex-and-hollow.apk, and allow installs from your browser when asked."
+          if [ "${{ steps.sign.outputs.mode }}" = "release" ]; then
+            NOTES="Signed release build. Download hex-and-hollow.apk to install on a phone. hex-and-hollow.aab is for uploading to the Google Play Console."
+          else
+            NOTES="Debug-signed APK (no signing secrets configured yet). On your phone, download hex-and-hollow.apk and allow installs from your browser when asked."
           fi
-          gh release upload android-latest hex-and-hollow.apk --clobber
+          if ! gh release view android-latest >/dev/null 2>&1; then
+            gh release create android-latest --title "Hex & Hollow for Android" --notes "$NOTES"
+          else
+            gh release edit android-latest --notes "$NOTES"
+          fi
+          gh release upload android-latest dist/* --clobber
