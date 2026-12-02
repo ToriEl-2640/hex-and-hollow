@@ -23,10 +23,18 @@ Any static file server works. Open `index.html` through a server (ES modules nee
 
 Rooms unlock in order. The Heart also needs 24 fragments earned. Stars (1-3) come from performance; hints (3 per attempt) lower stars after the first. Fragments = room base + stars, and replays only pay for improvement.
 
-## Android APK
-Download `hex-and-hollow.apk` from the [android-latest release](https://github.com/ToriEl-2640/hex-and-hollow/releases/tag/android-latest) and open it on your phone. Android will ask you to allow installs from your browser (sideloading). It is a debug-signed build, not a Play Store release.
+## Web app (installable PWA)
+Live at https://toriel-2640.github.io/hex-and-hollow/ (deployed by `.github/workflows/pages.yml` on every push to `main`; in repo Settings > Pages the source must be "GitHub Actions"). Open it in Chrome or Edge and use **Install app** on the title screen (or the browser's install option). On iPhone, use Share > Add to Home Screen. After the first visit it works offline (`sw.js`).
 
-The APK is built on GitHub, not on a dev machine: **Actions > Build Android APK > Run workflow** (`.github/workflows/android.yml`). It runs the tests, copies the game into a Capacitor WebView shell, builds with Gradle, and uploads the APK to that release. The game itself stays dependency-free; Capacitor is installed only inside the workflow.
+## Android
+Download from the [android-latest release](https://github.com/ToriEl-2640/hex-and-hollow/releases/tag/android-latest) and open it on your phone (Android will ask you to allow installs from your browser).
+
+- **Without signing secrets** the release holds a debug-signed `hex-and-hollow.apk`. Good for trying the game.
+- **With signing secrets** the workflow publishes a signed release `hex-and-hollow.apk` plus `hex-and-hollow.aab` (the file the Google Play Console wants).
+
+To get the signed build, run once on your own machine: `./scripts/make-keystore.sh`. It creates your signing key in `signing/` (git-ignored; **back it up**, losing it means you cannot update the app under the same key) and stores it as the four repo secrets the workflow reads. Then run **Actions > Build Android APK > Run workflow**. A signed build cannot be installed over a debug one: uninstall the old app first.
+
+The build runs on GitHub: tests, copy the game into a Capacitor WebView shell, Gradle build, zipalign, apksigner, verify. Capacitor is installed only inside the workflow; the game itself has no dependencies. App icons come from `scripts/make-icons.py` (Python standard library only).
 
 ## Development
 ```
