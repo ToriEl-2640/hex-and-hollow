@@ -8,7 +8,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const port = Number(process.env.PORT) || 8080;
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.png': 'image/png', '.webmanifest': 'application/manifest+json',
 };
 
 http.createServer(async (req, res) => {
@@ -17,7 +17,7 @@ http.createServer(async (req, res) => {
     let rel = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, '');
     if (!rel || rel.endsWith('/')) rel += 'index.html';
     const file = join(root, rel);
-    const allowed = ['index.html', 'css', 'src', 'favicon.svg'];
+    const allowed = ['index.html', 'css', 'src', 'icons', 'manifest.webmanifest', 'sw.js'];
     if (!file.startsWith(root) || !allowed.some((a) => rel === a || rel.startsWith(`${a}/`) || rel.startsWith(`${a}\\`))) {
       res.writeHead(404).end('Not found');
       return;

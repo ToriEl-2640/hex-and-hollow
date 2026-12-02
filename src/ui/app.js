@@ -13,7 +13,7 @@ import * as ending from './screens/ending.js';
 const SCREENS = { title, map, room, journal, ending };
 
 /** Boots the game shell: router, shared services, particles, motion preference. */
-export function startApp({ store, audio, root }) {
+export function startApp({ store, audio, root, install }) {
   let current = null;
   let toastTimer = null;
   const live = document.getElementById('live');
@@ -26,7 +26,7 @@ export function startApp({ store, audio, root }) {
   };
 
   const ctx = {
-    store, audio,
+    store, audio, install,
     motionReduced,
     announce(msg) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 30); },
     toast(msg) {

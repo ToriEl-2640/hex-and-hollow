@@ -44,6 +44,13 @@ export function mount(container, ctx) {
   if (store.loadStatus === 'corrupt') notes.push('Your saved game could not be read, so a fresh one was started.');
   if (!store.isPersisting()) notes.push('This browser blocks saving. You can still play, but progress will not be kept after closing the page.');
 
+  const installBtn = h('button', { class: 'btn btn-lg', type: 'button', text: 'Install app', hidden: true,
+    'aria-label': 'Install Hex and Hollow as an app on this device',
+    onClick: async () => { ctx.audio.sfx('click'); const ok = await ctx.install.prompt(); if (ok) ctx.toast('Hex & Hollow is installed. Find it on your home screen.'); } });
+  const syncInstall = () => { installBtn.hidden = !(ctx.install && ctx.install.available()); };
+  const stopInstall = ctx.install ? ctx.install.onChange(syncInstall) : null;
+  syncInstall();
+
   container.append(
     svg(titleMansion(), 'title-bg'),
     h('div', { class: 'title-content' },
@@ -57,8 +64,9 @@ export function mount(container, ctx) {
           onClick: () => { ctx.audio.sfx('click'); ctx.go('map'); },
         }),
         h('button', { class: 'btn btn-lg', type: 'button', text: 'How to Play', onClick: () => { ctx.audio.sfx('click'); openHowTo(); } }),
-        h('button', { class: 'btn btn-lg', type: 'button', text: 'Settings', onClick: () => { ctx.audio.sfx('click'); openSettings(ctx); } })),
+        h('button', { class: 'btn btn-lg', type: 'button', text: 'Settings', onClick: () => { ctx.audio.sfx('click'); openSettings(ctx); } }),
+        installBtn),
       can ? null : h('p', { id: 'continue-note', class: 'muted small', text: 'Continue unlocks once you have saved progress.' }),
       notes.map((n) => h('p', { class: 'notice', role: 'note', text: n }))));
-  return { destroy() {} };
+  return { destroy() { if (stopInstall) stopInstall(); } };
 }
