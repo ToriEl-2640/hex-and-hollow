@@ -1,7 +1,7 @@
 node_modules/
 .kiro/artifacts/
-www/
-android/
+/www/
+/android/
 signing/
 *.jks
 *.keystore
