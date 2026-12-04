@@ -9,7 +9,7 @@ Hex & Hollow
 A forgotten house. Lost magic. Puzzles waiting to be awakened.
 
 ## Category
-[Choose one. Check the 2026 wording on the Devpost page. In 2025, Resurrection meant reviving an obsolete technology and Costume Contest meant a polished, unforgettable interface.]
+Costume Contest. [Confirm the 2026 wording on the Devpost page before submitting.]
 
 ## What it is
 Hex & Hollow is a colourful, cozy puzzle adventure for phones and browsers. You are the new caretaker of Hollow House, a magical mansion whose magic has faded. Each of seven rooms hides a real puzzle. Solving it brings the room back to life: colour returns, lights switch on, flowers bloom, books float into place.
@@ -21,6 +21,13 @@ The seven puzzles: symbol matching, a clue-based clock sequence, a growing rune 
 - Android APK: https://github.com/ToriEl-2640/hex-and-hollow/releases/tag/android-latest
 - Code: https://github.com/ToriEl-2640/hex-and-hollow
 - [Demo video link]
+
+## The look (why Costume Contest)
+Hex & Hollow is built around its interface. Every screen is hand-drawn inline SVG and CSS in a colourful enchanted-storybook style: lavender, teal, coral, butter yellow, mint, sky blue and berry purple on warm cream, with deep indigo for readable text.
+- **Seven rooms, seven colour identities.** Entrance Hall in coral, teal and gold; Clock Room in sky blue and lavender; Library in berry purple and turquoise; Potion Room in mint and coral; Mirror Chamber in aqua and lilac; Garden in green, pink and yellow; the Heart in a prismatic glow.
+- **A transformation you cause.** Rooms start faded and dusty. Solving the puzzle returns the colour, lights the windows, blooms the flowers, floats the books into place and sets off a burst of sparkles and confetti. It is driven by saved game state, not by a button.
+- **Depth without an engine.** Room scenes are three parallax layers that follow your pointer or phone tilt, tiles flip with real thickness, buttons are glossy and bevelled, and the mansion map tilts in perspective. All of it switches off for reduced motion.
+- **Readable for everyone.** Symbols, books and ingredients each have their own shape and label as well as colour, targets are at least 44 px, and text is indigo on light surfaces.
 
 ## How I used Kiro
 **Specs.** Before any game code, I wrote `.kiro/specs/hex-and-hollow/`: `requirements.md` (numbered requirements R1 to R10), `design.md` (stack comparison, layers, state shape, algorithms) and `tasks.md` (milestones I ticked off as things were verified). The requirements drove the tests and the order of work, and the design document records decisions such as choosing vanilla JavaScript and SVG over a game engine.
