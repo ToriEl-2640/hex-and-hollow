@@ -21,7 +21,7 @@ export function createAudio(getSettings) {
   });
 
   const ensure = safe(() => {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+    if (ctx) { if (ctx.state === 'suspended' && !document.hidden) ctx.resume(); return ctx; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
@@ -86,24 +86,43 @@ export function createAudio(getSettings) {
 
   const playNote = (i) => tone(PENTA[((i % PENTA.length) + PENTA.length) % PENTA.length] * 1.0, 0.55, { vol: 0.28 });
 
+  // Random soft bell notes over the pad. Stops while the app is hidden.
+  function scheduleBell(delay) {
+    clearTimeout(musicTimer);
+    musicTimer = setTimeout(() => {
+      if (!ctx || document.hidden) { musicTimer = null; return; }
+      const f = PENTA[Math.floor(Math.random() * PENTA.length)] * (Math.random() < 0.3 ? 2 : 1);
+      tone(f, 2.6, { vol: 0.09, bus: musicBus, attack: 0.05 });
+      scheduleBell(2800 + Math.random() * 5200);
+    }, delay);
+  }
+
+  // Silence everything when the page or app leaves the foreground; resume on return.
+  const pauseAll = () => {
+    clearTimeout(musicTimer); musicTimer = null;
+    if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {});
+  };
+  const resumeAll = () => {
+    if (!ctx || document.hidden) return;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (started && !musicTimer) scheduleBell(1500);
+  };
+  document.addEventListener('visibilitychange', () => (document.hidden ? pauseAll() : resumeAll()));
+  window.addEventListener('pagehide', pauseAll);
+  window.addEventListener('pageshow', resumeAll);
+
   function startMusic() {
     if (!ensure() || started) return;
     started = true;
     // Drone pad: two detuned sines through a slow low-pass sweep.
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500; lp.connect(musicBus);
-    for (const [f, v] of [[110, 0.5], [164.81, 0.3], [220.5, 0.18], [329.4, 0.08]]) {
+    for (const [f, v] of [[146.83, 0.22], [196, 0.26], [293.66, 0.16], [392, 0.08]]) {
       const o = ctx.createOscillator(); const g = ctx.createGain();
       o.type = 'sine'; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(lp); o.start();
     }
     const lfo = ctx.createOscillator(); const lg = ctx.createGain();
     lfo.frequency.value = 0.07; lg.gain.value = 220; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
-    const bell = () => {
-      if (!ctx) return;
-      const f = PENTA[Math.floor(Math.random() * PENTA.length)] * (Math.random() < 0.3 ? 2 : 1);
-      tone(f, 2.6, { vol: 0.09, bus: musicBus, attack: 0.05 });
-      musicTimer = setTimeout(bell, 2800 + Math.random() * 5200);
-    };
-    musicTimer = setTimeout(bell, 1500);
+    scheduleBell(1500);
   }
 
   return {
@@ -113,10 +132,11 @@ export function createAudio(getSettings) {
     },
     refresh: applyVolumes,
     sfx: safe((name, arg) => {
+      if (document.hidden || getSettings().muted) return;
       if (!ensure()) return;
-      if (getSettings().muted) return;
       if (name === 'note') playNote(arg || 0); else if (SFX[name]) SFX[name]();
     }),
     stop() { clearTimeout(musicTimer); },
+    state: () => (ctx ? ctx.state : 'none'),
   };
 }
