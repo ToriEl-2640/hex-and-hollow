@@ -25,6 +25,14 @@ Hex & Hollow is a colourful puzzle adventure for phones and browsers with seven 
 
 You earn 1 to 3 stars per room, with three progressively stronger hints. Stars become magic fragments, which unlock lore and particle themes, and the Heart opens only after the rest of the house is restored. It is installable as a web app, works offline, and ships as an Android APK.
 
+## The look: why it belongs in the Costume Contest
+I entered Hex & Hollow in the **Costume Contest** because the interface is the heart of it. Every screen is hand-drawn inline SVG and CSS in a colourful enchanted-storybook style, using lavender, teal, coral, butter yellow, mint, sky blue and berry purple on warm cream, with deep indigo for text you can read.
+
+- **Seven rooms, seven colour identities.** The Entrance Hall is coral, teal and gold. The Clock Room is sky blue and lavender. The Library is berry purple and turquoise. The Potion Room is mint and coral. The Mirror Chamber is aqua and lilac. The Garden is green, pink and yellow. The Heart glows in every colour at once.
+- **A transformation you cause.** Rooms begin faded and dusty. Solving a puzzle returns the colour, lights the windows, blooms the flowers, floats the books into place and sets off a burst of sparkles and confetti.
+- **Depth without an engine.** Each room is three parallax layers that follow your pointer or phone tilt. Tiles flip with real thickness, buttons are glossy and bevelled, and the mansion map tilts in perspective.
+- **Beautiful for everyone.** Every symbol also has its own shape and label, targets are large, and all motion can be switched off.
+
 ## How I built it
 The game is plain JavaScript modules with no runtime dependencies and no build step. All art is hand-written inline SVG and CSS, and all sound is synthesized in the browser with WebAudio. There is one rule that shaped everything: **puzzle logic is pure and separate from the screen.** Every puzzle is plain data plus functions, so it can be tested, saved and loaded without a browser.
 
@@ -47,7 +55,7 @@ $$F(r,s) = b_r + s, \qquad \text{award} = \max\bigl(0,\; F(r,s_{\text{new}}) - F
 - **Accessibility shapes the art.** Because colour can't be the only signal, every symbol also has its own shape, label or pattern, and that made the game clearer for everyone.
 
 ## Challenges
-- **A big change of direction.** The first version was a dark, moody gothic look. Partway through I redesigned the entire game as a colourful storybook world. Because the logic was separate from the screen and covered by tests, I could redraw every room, button and screen without changing a single puzzle rule, and all 71 tests stayed green.
+- **A big change of direction.** The first version was a dark, moody gothic look, which did not match the cozy, wondrous feeling I wanted. Partway through I redesigned the entire game as a colourful storybook world. Because the logic was separate from the screen and covered by tests, I could redraw every room, button and screen without changing a single puzzle rule, and all 71 tests stayed green.
 - **"3D" without an engine.** I could not install a 3D library, and it would have been heavy for a puzzle game anyway. Depth comes from CSS 3D: room scenes in three parallax layers that follow your pointer or phone tilt, thick flipping tiles, bevelled buttons, and a tilted mansion. It all switches off for reduced motion.
 - **A restricted sandbox.** The package registry and the Android SDK were blocked, and the browser could not reach local servers. I wrote my own seeded property-test helper, served the game to the browser by routing requests to files on disk, and built the Android app on GitHub Actions instead. That build failed twice for real reasons (a rate limit, and a `.gitignore` that was too broad), and I fixed both from the logs.
 - **Being honest about what is untested.** I could not hear the audio, install the APK on a phone, or watch the Kiro hooks fire. The repo says so plainly instead of claiming otherwise.
