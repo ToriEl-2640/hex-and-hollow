@@ -2,7 +2,7 @@
 
 ## Inspiration
 
-The theme was Resurrection, and I wanted to interpret it literally and gently: not as a horror story about the dead, but as a cozy story about a house that has gone quiet and can be awakened. As the project came together, it ended up fitting the Costume Contest category more naturally.
+The theme was **Resurrection**, and I wanted to interpret it literally and gently: not as a horror story about the dead, but as a cozy story about a house that has gone quiet and can be awakened. As the project came together, it ended up fitting the **Costume Contest** category more naturally.
 
 I have always been drawn to the flair of magical worlds—their wonder, mystery, and the feeling that something extraordinary might be hiding behind an ordinary door. That inspired me to imagine Hollow House, a magical mansion that has forgotten its magic. You are its new caretaker, and each room is a puzzle waiting to be awakened.
 
