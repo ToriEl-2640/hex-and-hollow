@@ -1,7 +1,7 @@
 # About the project
 
 ## Inspiration
-The theme was **Resurrection**, and I wanted to take it literally and gently: not a horror story about the dead, but a cozy one about a house that has gone quiet and can be woken up. Hollow House has forgotten its magic. You are the new caretaker, and each room is a puzzle waiting to be awakened. [Add one personal sentence here: why a magical house, a favourite game, a memory.]
+The theme was **Resurrection**, and I wanted to take it literally and gently: not a horror story about the dead, but a cozy one about a house that has gone quiet and can be woken up, eventually it ended up to fit the costume category more naturally. Hollow House has forgotten its magic. You are the new caretaker, and each room is a puzzle waiting to be awakened. [Add one personal sentence here: why a magical house, a favourite game, a memory.]
 
 I also wanted the *puzzle itself* to cause the resurrection. Nothing in Hex & Hollow is decoration that fires on a button press. The colour only returns to a room, the windows only light up, and the flowers only bloom because the saved game state says the puzzle was solved.
 
