@@ -51,3 +51,6 @@ npm run check    # structure validation + lint
 
 ## Built with Kiro
 See `docs/KIRO_WORKFLOW.md` for how specs, steering, and hooks were used.
+
+## License
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Victoria Eloho.
