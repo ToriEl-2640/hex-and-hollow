@@ -11,6 +11,7 @@ I also wanted solving the puzzles to be what brings the house back to life. Noth
 For me, resurrection became more than bringing something back. It became the joy of restoring wonder, one room at a time.
 
 ## What it does
+
 Hex & Hollow is a colourful puzzle adventure for phones and browsers with seven rooms:
 
 | Room | Puzzle |
@@ -25,8 +26,11 @@ Hex & Hollow is a colourful puzzle adventure for phones and browsers with seven 
 
 You earn 1 to 3 stars per room, with three progressively stronger hints. Stars become magic fragments, which unlock lore and particle themes, and the Heart opens only after the rest of the house is restored. It is installable as a web app, works offline, and ships as an Android APK.
 
-## How I built it
-The game is plain JavaScript modules with no runtime dependencies and no build step. All art is hand-written inline SVG and CSS, and all sound is synthesized in the browser with WebAudio. There is one rule that shaped everything: **puzzle logic is pure and separate from the screen.** Every puzzle is plain data plus functions, so it can be tested, saved and loaded without a browser.
+Play it: https://toriel-2640.github.io/hex-and-hollow/ · Android APK: https://github.com/ToriEl-2640/hex-and-hollow/releases/tag/android-latest · Code: https://github.com/ToriEl-2640/hex-and-hollow · Kiro write-up: https://github.com/ToriEl-2640/hex-and-hollow/blob/main/docs/KIRO_USAGE.md
+
+## How we built it
+
+The game is plain JavaScript modules with no runtime dependencies and no build step. All art is hand-written inline SVG and CSS, and all sound is synthesized in the browser with WebAudio. One rule shaped everything: **puzzle logic is pure and separate from the screen.** Every puzzle is plain data plus functions, so it can be tested, saved and loaded without a browser.
 
 I used Kiro Web to work spec-first: requirements, a design document and a task list before the first line of game code, then eight steering files for rules like the colour palette and "logic never touches the DOM". A few of the ideas are small enough to show as maths.
 
@@ -40,23 +44,30 @@ $$F(r,s) = b_r + s, \qquad \text{award} = \max\bigl(0,\; F(r,s_{\text{new}}) - F
 
 **Mirror boards.** A board with $n$ rotatable mirrors has $2^n$ arrangements, small enough to check every one to prove each board is solvable and does not start solved.
 
-## What I learned
-- **Rules that a script can check stay true.** Steering written as prose drifts. Steering backed by a check (a structure validator, a lint script, tests) held the whole way through.
-- **Unit tests are not enough for a game.** Playing it in a real browser found bugs no test would have: a CSS name clash that drew giant shapes in every room, a board that vanished after the goal, and symbols that rendered as empty boxes.
-- **Deterministic puzzles are a design tool.** Making every puzzle solvable and checkable up front removed a whole class of "is this fair?" worries.
-- **Accessibility shapes the art.** Because colour can't be the only signal, every symbol also has its own shape, label or pattern, and that made the game clearer for everyone.
+## Challenges we ran into
 
-## Challenges
 - **A big change of direction.** The first version was a dark, moody gothic look. Partway through I redesigned the entire game as a colourful storybook world. Because the logic was separate from the screen and covered by tests, I could redraw every room, button and screen without changing a single puzzle rule, and all 71 tests stayed green.
 - **"3D" without an engine.** I could not install a 3D library, and it would have been heavy for a puzzle game anyway. Depth comes from CSS 3D: room scenes in three parallax layers that follow your pointer or phone tilt, thick flipping tiles, bevelled buttons, and a tilted mansion. It all switches off for reduced motion.
 - **A restricted sandbox.** The package registry and the Android SDK were blocked, and the browser could not reach local servers. I wrote my own seeded property-test helper, served the game to the browser by routing requests to files on disk, and built the Android app on GitHub Actions instead. That build failed twice for real reasons (a rate limit, and a `.gitignore` that was too broad), and I fixed both from the logs.
 - **Being honest about what is untested.** I could not hear the audio, install the APK on a phone, or watch the Kiro hooks fire. The repo says so plainly instead of claiming otherwise.
 
-## What's next
-A signed Google Play release, custom Kiro agents for puzzle and UI review, more rooms and puzzle types, and testing on real phones.
+## Accomplishments that we're proud of
 
-## Try it
-- Play: https://toriel-2640.github.io/hex-and-hollow/
-- Android APK: https://github.com/ToriEl-2640/hex-and-hollow/releases/tag/android-latest
-- Code: https://github.com/ToriEl-2640/hex-and-hollow
-- Full Kiro write-up: https://github.com/ToriEl-2640/hex-and-hollow/blob/main/docs/KIRO_USAGE.md
+- All seven rooms are real, playable puzzles. I played the whole game from the title screen to the ending through the actual interface in a browser at phone size, with no errors.
+- Every clue puzzle is proven to have exactly one answer, and every mirror board and garden is proven solvable, by 71 automated tests.
+- Restoration is never faked: the colour, light and flowers appear only because the saved state says a puzzle was solved.
+- I redesigned the whole look from dark to colourful, with seven distinct room colour identities and CSS 3D depth, without changing any puzzle logic.
+- One codebase ships as a browser game, an installable offline web app and an Android APK, with zero runtime dependencies.
+- It is accessible: keyboard and touch both work, symbols have shapes and labels as well as colour, targets are large, and all motion can be switched off.
+- The Kiro write-up says plainly what was used and what was not, with the evidence in the repo.
+
+## What we learned
+
+- **Rules that a script can check stay true.** Steering written as prose drifts. Steering backed by a check (a structure validator, a lint script, tests) held the whole way through.
+- **Unit tests are not enough for a game.** Playing it in a real browser found bugs no test would have: a CSS name clash that drew giant shapes in every room, a board that vanished after the goal, and symbols that rendered as empty boxes.
+- **Deterministic puzzles are a design tool.** Making every puzzle solvable and checkable up front removed a whole class of "is this fair?" worries.
+- **Accessibility shapes the art.** Because colour can't be the only signal, every symbol also has its own shape, label or pattern, and that made the game clearer for everyone.
+
+## What's next for Hex & Hollow
+
+A signed Google Play release, custom Kiro agents for puzzle and UI review, more rooms and puzzle types, and testing on real phones.
