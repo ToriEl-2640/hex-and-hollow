@@ -2,7 +2,7 @@
 
 ## Inspiration
 
-The theme was Resurrection, and I wanted to interpret it literally and gently: not as a horror story about the dead, but as a cozy story about a house that has gone quiet and can be awakened.
+The theme was Resurrection, and I wanted to interpret it literally and gently: not as a horror story about the dead, but as a cozy story about a house that has gone quiet and can be awakened. As the project came together, it ended up fitting the Costume Contest category more naturally.
 
 I have always been drawn to the flair of magical worlds—their wonder, mystery, and the feeling that something extraordinary might be hiding behind an ordinary door. That inspired me to imagine Hollow House, a magical mansion that has forgotten its magic. You are its new caretaker, and each room is a puzzle waiting to be awakened.
 
@@ -24,14 +24,6 @@ Hex & Hollow is a colourful puzzle adventure for phones and browsers with seven 
 | Heart of Hollow House | Three seals that combine the earlier mechanics |
 
 You earn 1 to 3 stars per room, with three progressively stronger hints. Stars become magic fragments, which unlock lore and particle themes, and the Heart opens only after the rest of the house is restored. It is installable as a web app, works offline, and ships as an Android APK.
-
-## The look: why it belongs in the Costume Contest
-I entered Hex & Hollow in the **Costume Contest** because the interface is the heart of it. Every screen is hand-drawn inline SVG and CSS in a colourful enchanted-storybook style, using lavender, teal, coral, butter yellow, mint, sky blue and berry purple on warm cream, with deep indigo for text you can read.
-
-- **Seven rooms, seven colour identities.** The Entrance Hall is coral, teal and gold. The Clock Room is sky blue and lavender. The Library is berry purple and turquoise. The Potion Room is mint and coral. The Mirror Chamber is aqua and lilac. The Garden is green, pink and yellow. The Heart glows in every colour at once.
-- **A transformation you cause.** Rooms begin faded and dusty. Solving a puzzle returns the colour, lights the windows, blooms the flowers, floats the books into place and sets off a burst of sparkles and confetti.
-- **Depth without an engine.** Each room is three parallax layers that follow your pointer or phone tilt. Tiles flip with real thickness, buttons are glossy and bevelled, and the mansion map tilts in perspective.
-- **Beautiful for everyone.** Every symbol also has its own shape and label, targets are large, and all motion can be switched off.
 
 ## How I built it
 The game is plain JavaScript modules with no runtime dependencies and no build step. All art is hand-written inline SVG and CSS, and all sound is synthesized in the browser with WebAudio. There is one rule that shaped everything: **puzzle logic is pure and separate from the screen.** Every puzzle is plain data plus functions, so it can be tested, saved and loaded without a browser.
