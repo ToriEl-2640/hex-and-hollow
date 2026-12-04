@@ -50,7 +50,7 @@ npm run check    # structure validation + lint
 - Saves to `localStorage` under `hexhollow.save.v1`.
 
 ## Built with Kiro
-See `docs/KIRO_WORKFLOW.md` for how specs, steering, and hooks were used.
+See [docs/KIRO_USAGE.md](docs/KIRO_USAGE.md) for the full write-up of how Kiro was used, and `docs/KIRO_WORKFLOW.md` for the short version.
 
 ## License
 MIT. See [LICENSE](LICENSE). Copyright (c) 2026 Victoria Eloho.
