@@ -6,7 +6,7 @@ A cozy, whimsical-gothic puzzle adventure for the browser. You are the new caret
 
 ![Hex & Hollow overview](docs/screenshots/00-overview.png)
 
-More pictures: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+More pictures: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md). The project story is in [docs/ABOUT.md](docs/ABOUT.md).
 
 ## Play
 ```
