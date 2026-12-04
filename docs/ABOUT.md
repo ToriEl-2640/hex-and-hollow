@@ -1,9 +1,14 @@
 # About the project
 
 ## Inspiration
-The theme was **Resurrection**, and I wanted to take it literally and gently: not a horror story about the dead, but a cozy one about a house that has gone quiet and can be woken up, eventually it ended up to fit the **Costume** category more naturally. Hollow House has forgotten its magic. You are the new caretaker, and each room is a puzzle waiting to be awakened. [Add one personal sentence here: why a magical house, a favourite game, a memory.]
 
-I also wanted the *puzzle itself* to cause the resurrection. Nothing in Hex & Hollow is decoration that fires on a button press. The colour only returns to a room, the windows only light up, and the flowers only bloom because the saved game state says the puzzle was solved.
+The theme was Resurrection, and I wanted to interpret it literally and gently: not as a horror story about the dead, but as a cozy story about a house that has gone quiet and can be awakened.
+
+I have always been drawn to the flair of magical worlds—their wonder, mystery, and the feeling that something extraordinary might be hiding behind an ordinary door. That inspired me to imagine Hollow House, a magical mansion that has forgotten its magic. You are its new caretaker, and each room is a puzzle waiting to be awakened.
+
+I also wanted solving the puzzles to be what brings the house back to life. Nothing in Hex & Hollow is just decoration that changes when you press a button. The colour returns to a room, the windows light up, and the flowers bloom because the saved game state records that the puzzle has been solved.
+
+For me, resurrection became more than bringing something back. It became the joy of restoring wonder, one room at a time.
 
 ## What it does
 Hex & Hollow is a colourful puzzle adventure for phones and browsers with seven rooms:
